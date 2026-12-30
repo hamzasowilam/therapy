@@ -1,0 +1,284 @@
+/* The strip stays in reach on every page, however far down someone has read. */
+.strip {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 30;
+  background: var(--olive-deep);
+  color: #f4efe9;
+  font-size: var(--s-1);
+}
+.strip-in {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  min-height: var(--strip);
+}
+.strip-wide {
+  padding-inline: var(--gutter);
+}
+.strip button,
+.dialog-bar button:not(.btn-icon) {
+  min-height: 2.75rem;
+  border: 0;
+  background: none;
+  padding: 0;
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+  text-align: start;
+}
+.strip button:hover,
+.dialog-bar button:not(.btn-icon):hover {
+  text-decoration-thickness: 2px;
+}
+
+.site-header {
+  position: relative;
+  z-index: 20;
+}
+/* On the home page the header lies on the photograph. */
+.site-header.is-over {
+  position: absolute;
+  inset-block-start: var(--strip);
+  inset-inline: 0;
+}
+.header-in {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 2.5rem;
+  min-height: 5rem;
+}
+.logo {
+  font-family: var(--title);
+  font-weight: 500;
+  font-size: 1.75rem;
+  text-decoration: none;
+  padding-block: 0.5rem;
+}
+.header-nav {
+  display: flex;
+  gap: 2rem;
+}
+.header-nav a {
+  padding-block: 0.625rem;
+  text-decoration: none;
+}
+.header-nav a:hover,
+.header-nav a[aria-current="page"] {
+  text-decoration: underline;
+  text-underline-offset: 0.4em;
+}
+.header-end {
+  margin-inline-start: auto;
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+.header-end .row {
+  --gap: 1.25rem;
+  flex-wrap: nowrap;
+}
+.header-end .btn-text {
+  text-decoration: none;
+  font-weight: inherit;
+}
+.header-end .btn-text:hover {
+  text-decoration: underline;
+}
+.menu-button {
+  padding: 0.25rem;
+}
+.menu-button .mono {
+  --size: 2.5rem;
+}
+.menu-alias {
+  max-width: 12rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+[data-theme="dark"] .menu {
+  --ink: #f0e9e1;
+  --ink-soft: #bdbcab;
+  --line: #444b3a;
+}
+.menu {
+  position: absolute;
+  inset-block-start: calc(100% - 0.5rem);
+  inset-inline-end: var(--gutter);
+  width: min(20rem, calc(100% - 2 * var(--gutter)));
+  display: grid;
+  gap: 0.75rem;
+  padding: 1.25rem;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 1.5rem 3rem -1.5rem rgb(24 28 19 / 0.5);
+}
+:root:not([data-theme="dark"]) .is-over .menu {
+  --ink: #2e190f;
+  --ink-soft: #644e42;
+  --surface: #f4efe9;
+  --line: #c6b8ab;
+}
+.menu-word {
+  display: none;
+}
+.menu-list {
+  display: grid;
+}
+.menu-list > * {
+  min-height: 2.75rem;
+  padding: 0.6875rem 0;
+  border: 0;
+  border-block-end: 1px solid var(--line);
+  background: none;
+  text-align: start;
+  text-decoration: none;
+}
+.menu-list > *:hover,
+.menu-list a[aria-current="page"] {
+  text-decoration: underline;
+}
+.header-narrow {
+  display: none;
+}
+@media (max-width: 58rem) {
+  .header-in {
+    min-height: 4.25rem;
+  }
+  .header-nav,
+  .header-wide.row {
+    display: none;
+  }
+  .header-narrow {
+    display: inline-flex;
+  }
+  .header-narrow.menu-list {
+    display: grid;
+  }
+  .header-narrow.row {
+    display: flex;
+  }
+  .menu-alias {
+    display: none;
+  }
+  .menu-word {
+    display: inline;
+  }
+}
+
+.site-footer {
+  margin-block-start: auto;
+  background: var(--olive);
+}
+.footer-in {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1.2fr) auto;
+  gap: 2rem clamp(2rem, 6vw, 6rem);
+  align-items: start;
+  padding-block: clamp(2.5rem, 5vw, 4rem);
+}
+.footer-brand {
+  font-family: var(--title);
+  font-size: clamp(3rem, 2rem + 4vw, 6rem);
+  line-height: 1;
+  letter-spacing: 0;
+}
+[lang="ar"] .footer-brand {
+  letter-spacing: 0;
+  line-height: 1.3;
+}
+.footer-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 2rem;
+  padding-block: 1rem;
+}
+.footer-line p {
+  flex: 1 1 24rem;
+  max-width: none;
+}
+.footer-links {
+  display: grid;
+  justify-items: start;
+}
+@media (max-width: 58rem) {
+  .footer-in {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.has-demo .site-footer {
+  padding-block-end: 3.5rem;
+}
+
+.skip {
+  position: absolute;
+  z-index: 99;
+  inset-inline-start: 1rem;
+  inset-block-start: -6rem;
+  padding: 0.75rem 1.25rem;
+  background: var(--press);
+  color: var(--on-press);
+}
+.skip:focus {
+  inset-block-start: 0.5rem;
+}
+main:focus,
+.no-ring:focus,
+[tabindex="-1"]:focus {
+  outline: none;
+}
+
+.demo-bar {
+  position: fixed;
+  z-index: 55;
+  inset-inline: 0;
+  inset-block-end: 0;
+  background: #2e190f;
+  color: #f4efe9;
+  font-size: var(--s-1);
+}
+.demo-in {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  min-height: 3.25rem;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+.demo-in p {
+  max-width: none;
+  flex: none;
+}
+.demo-in .soft {
+  color: #d9c8bb;
+}
+.demo-end {
+  flex: none;
+  margin-inline-start: auto;
+}
+.demo-in button {
+  border: 1px solid #a48c7c;
+  background: none;
+  color: inherit;
+  border-radius: 99rem;
+  padding: 0.3125rem 0.875rem;
+  min-height: 2.25rem;
+}
+.demo-in button[aria-pressed="true"] {
+  background: #f4efe9;
+  color: #2e190f;
+  font-weight: 600;
+}
+@media (max-width: 64rem) {
+  .demo-note {
+    display: none;
+  }
+}
+/* The one Arabic word on an English page. The title face is a third of the size of the text face. */
+[lang="en"] .btn[lang="ar"] {
+  font-family: var(--title);
+  font-size: 1.1875rem;
+}

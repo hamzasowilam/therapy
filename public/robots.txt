@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /$
+Allow: /therapists
+Disallow: /bookings
+Disallow: /checkout
+Disallow: /session
+Disallow: /practice
+Disallow: /admin

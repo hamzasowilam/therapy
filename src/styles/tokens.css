@@ -1,0 +1,97 @@
+/* Spacing belongs to the element that asks for it, not to everything inside it. */
+@property --gap {
+  syntax: "*";
+  inherits: false;
+}
+
+/* Olive limewash, stone and dark brown ink. Two colours carry meaning everywhere:
+   OLIVE fills the one thing to press. SAGE with an ink outline marks what is chosen. */
+:root {
+  --bg: #e8e0d8;
+  --surface: #f4efe9;
+  --sunken: #dad0c6;
+  --ink: #2e190f;
+  --ink-soft: #644e42;
+  --line: #c6b8ab;
+  --line-strong: #86705f;
+
+  --press: #454e3c;
+  --press-hover: #333b2c;
+  --on-press: #f4efe9;
+  --chosen: #cfd4bf;
+  --on-chosen: #2e190f;
+
+  --olive: #454e3c; /* large dark areas, in both themes */
+  --olive-deep: #2d3426;
+  --on-olive: #f4efe9;
+  --on-olive-soft: #cfd0bf;
+
+  --ok: #2f5232;
+  --ok-wash: #d3dcc6;
+  --warn: #6d4206;
+  --warn-wash: #efdcb6;
+  --danger: #8c2418;
+  --danger-wash: #efd2c9;
+  --danger-fill: #8c2418;
+
+  --font: "Manrope Variable", "Alexandria Variable", system-ui, "Segoe UI", Tahoma, sans-serif;
+  /* Kufic lettering, for the name and page titles only. It has its own Latin letters. */
+  --title: "Reem Kufi Variable", var(--font);
+  --display-weight: 500;
+  --light-weight: 300; /* large words that are read, not scanned */
+  --display-space: -0.038em;
+  --display-line: 1.02;
+
+  --s-1: 0.875rem;
+  --s0: 1.0625rem;
+  --s1: 1.25rem;
+  --s2: clamp(1.5rem, 1.3rem + 0.8vw, 2rem);
+  --s3: clamp(2.25rem, 1.6rem + 2.6vw, 4rem);
+  --s4: clamp(3rem, 1.3rem + 6.6vw, 7.25rem);
+
+  --r-control: 0.25rem;
+  --page: 82rem;
+  --gutter: clamp(1.25rem, 3vw, 2.5rem);
+  --strip: 2.75rem;
+  color-scheme: light;
+}
+
+/* Arabic letters join, so they are never tightened, and they need room above and below. */
+:root[lang="ar"] {
+  --font: "Alexandria Variable", "Manrope Variable", system-ui, Tahoma, sans-serif;
+  --display-weight: 450;
+  --light-weight: 250;
+  --display-space: 0;
+  --display-line: 1.35;
+  --s-1: 0.875rem;
+  --s0: 1rem;
+  --s3: clamp(1.875rem, 1.4rem + 2vw, 3.25rem);
+  --s4: clamp(2.5rem, 1.3rem + 5vw, 6rem);
+}
+
+/* the session room is always evening, whatever the rest of the site shows */
+:root[data-theme="dark"],
+.room {
+  --bg: #1e221a;
+  --surface: #292e23;
+  --sunken: #353b2d;
+  --ink: #f0e9e1;
+  --ink-soft: #bdbcab;
+  --line: #444b3a;
+  --line-strong: #8f957f;
+  --press: #dfe1cf;
+  --press-hover: #f4efe9;
+  --on-press: #20251b;
+  --chosen: #4d563f;
+  --on-chosen: #f4efe9;
+  --olive: #353d2d;
+  --olive-deep: #161913;
+  --ok: #b9d3ac;
+  --ok-wash: #2f3f2b;
+  --warn: #f0cd8c;
+  --warn-wash: #453718;
+  --danger: #f5b4a5;
+  --danger-wash: #50261d;
+  --danger-fill: #a23a2b;
+  color-scheme: dark;
+}
